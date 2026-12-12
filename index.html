@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>TáPago</title>
 <link rel="stylesheet" href="styles.css?v=23">
-<link rel="stylesheet" href="premium.css?v=29">
+<link rel="stylesheet" href="premium.css?v=30">
 </head>
 <body>
 <div id="app">
@@ -44,7 +44,7 @@
   </section>
 
   <section class="card hero">
-    <small id="herolabel">Saldo total das contas</small>
+    <small id="herolabel">Saldo total</small>
     <div class="big" id="tbal"></div>
     <div class="hint" id="heromsg"></div>
     <div class="two"><span>Entrou no mês<b class="in" id="tin"></b></span><span>Saiu no mês<b class="out" id="tout"></b></span></div>
@@ -243,7 +243,7 @@
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="hpT">
     <h2 id="hpT">Dicas e dúvidas</h2>
     <details><summary>O que é "Ganho" e "Gasto"?</summary><p><b>Ganho</b> é todo dinheiro que entra (salário, bônus, venda). <b>Gasto</b> é todo dinheiro que sai (mercado, aluguel, lazer).</p></details>
-    <details><summary>O que é o saldo no topo?</summary><p>É a soma do saldo de todas as suas contas e da carteira (aba Carteira). Ele muda sozinho quando você lança ganhos e gastos ligados a uma conta. Abaixo dele aparece quanto entrou e saiu no mês, e quanto sobra até agora.</p></details>
+    <details><summary>O que é o saldo no topo?</summary><p>É a soma do saldo das contas, da carteira e dos cofres que você marcou com “Contar no saldo total” (aba Carteira; contas vêm marcadas e cofres desmarcados). Ele muda sozinho quando você lança ganhos e gastos ligados a uma conta. Abaixo dele aparece quanto entrou e saiu no mês, e quanto sobra até agora.</p></details>
     <details><summary>Essencial ou desejo?</summary><p><b>Essencial</b>: moradia, comida, transporte, saúde, contas e educação. <b>Desejo</b>: lazer e extras que você poderia viver sem.</p></details>
     <details><summary>Como funciona o limite de gastos?</summary><p>O limite é para os <b>gastos variáveis do dia a dia</b> (lanche, gás, pneu furado…). Aluguel e outras contas fixas não entram: lançamentos mensais (🔁) e categorias marcadas como "Gasto fixo" ficam de fora. Toque no 🎯 e diga quanto quer gastar por mês, por exemplo R$ 600. O app divide por dia (R$ 20) e vai <b>acumulando</b>: se hoje você não gastar, amanhã terá R$ 40 disponíveis. Você também pode dividir o que sobrou pelos dias restantes. Quando estiver acabando, o app avisa, e avisa de novo se passar do limite.</p></details>
     <details><summary>O que é "Repetir todo mês"?</summary><p>Marque ao lançar algo que se repete, como aluguel, salário ou assinatura. O app lança sozinho no mesmo dia de cada mês. Se um mês for diferente, é só excluir aquele lançamento. Para parar de vez, use o ✕ no card de recorrentes.</p></details>
@@ -358,6 +358,7 @@
     <div class="fld2"><label class="fld">Meta (opcional)<input id="bxGoal" inputmode="decimal" placeholder="Ex.: 5.000" autocomplete="off"></label><label class="fld">Prazo (opcional)<input id="bxBy" type="month"></label></div>
     <label class="cf-ess"><input type="checkbox" id="bxInv"><span>É um investimento<small>Permite anotar o rendimento (CDB, poupança, tesouro…)</small></span></label>
     <label class="fld" id="bxRateRow" style="margin-top:10px" hidden>Rendimento estimado, % ao ano (opcional)<input id="bxRate" inputmode="decimal" placeholder="Ex.: 12" autocomplete="off"></label>
+    <label class="cf-ess"><input type="checkbox" id="bxInTot"><span>Contar no saldo total<small>Soma o saldo deste cofre no total da tela inicial.</small></span></label>
     <div class="shmsg" id="bxMsg"></div>
     <button class="save" id="bxSave" type="button">Salvar</button>
     <button type="button" class="cf-del" id="bxDel" hidden>Excluir cofre</button>
@@ -376,6 +377,7 @@
       <label class="fld">Saldo atual (R$)<input id="acBal" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
     </div>
     <label class="cf-ess" id="acNegRow"><input type="checkbox" id="acNeg"><span>Saldo negativo<small>Marque se a conta está no vermelho (cheque especial). O valor acima será salvo como negativo.</small></span></label>
+    <label class="cf-ess" id="acTotRow"><input type="checkbox" id="acInTot" checked><span>Contar no saldo total<small>Soma o saldo desta conta no total da tela inicial.</small></span></label>
     <div class="hint" id="acInfo" style="margin:-4px 0 10px"></div>
     <div class="shmsg" id="acMsg"></div>
     <button class="save" id="acSave" type="button">Salvar</button>
@@ -456,10 +458,10 @@
 
 <div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
 
-<script defer src="js/01-base.js?v=29"></script>
-<script defer src="js/02-linha-do-tempo.js?v=29"></script>
-<script defer src="js/03-abas.js?v=29"></script>
-<script defer src="js/04-inicio.js?v=29"></script>
+<script defer src="js/01-base.js?v=30"></script>
+<script defer src="js/02-linha-do-tempo.js?v=30"></script>
+<script defer src="js/03-abas.js?v=30"></script>
+<script defer src="js/04-inicio.js?v=30"></script>
 
 </body>
 </html>

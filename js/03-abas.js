@@ -351,7 +351,7 @@ function openAcct(id){
   $('acT').textContent=a?'Editar conta':'Nova conta ou carteira';
   $('acType').innerHTML=AC_TYPES.map(t=>`<option>${t}</option>`).join('');
   $('acName').value=a?a.name:'';$('acType').value=a?a.type:AC_TYPES[0];
-  $('acBal').value=a?fmtAmount(Math.abs(acBal(a))):'';$('acNeg').checked=!!a&&(acBal(a)<0);
+  $('acBal').value=a?fmtAmount(Math.abs(acBal(a))):'';$('acNeg').checked=!!a&&(acBal(a)<0);$('acInTot').checked=!a||a.inTot!==false;
   $('acInfo').textContent=a?`Saldo atual: ${brl(acBal(a))}. Ele muda sozinho com os ganhos e gastos que você ligar a esta conta. Se não bater com o banco, informe o saldo real aqui.`:'Informe o saldo de hoje (o que aparece no app do banco, ou o dinheiro que você tem na carteira).';
   $('acMsg').textContent='';$('acDel').hidden=!a;$('acDel').textContent='Excluir conta';
   openSh('acSheet');if(!a)setTimeout(()=>$('acName').focus(),60);
@@ -366,9 +366,9 @@ $('acSave').onclick=()=>{
   if(bad){$('acMsg').textContent=bad;return}
   const hoje=iso(new Date()),novo=!acEditing;
   if(acEditing){
-    const a=acById(acEditing);Object.assign(a,{name,bank:acBank,type:$('acType').value,neg:$('acNeg').checked});
+    const a=acById(acEditing);Object.assign(a,{name,bank:acBank,type:$('acType').value,neg:$('acNeg').checked,inTot:$('acInTot').checked});
     if(Math.abs(v-acBal(a))>0.004){const h=a.hist[a.hist.length-1],at=Date.now();if(h.date===hoje){h.v=v;h.at=at}else a.hist.push({date:hoje,v,at})}
-  }else db.acct.push({id:'a'+newId(),name,bank:acBank,type:$('acType').value,neg:$('acNeg').checked,hist:[{date:hoje,v,at:Date.now()}]});
+  }else db.acct.push({id:'a'+newId(),name,bank:acBank,type:$('acType').value,neg:$('acNeg').checked,inTot:$('acInTot').checked,hist:[{date:hoje,v,at:Date.now()}]});
   save();closeSh('acSheet');render();toast(novo?'Conta adicionada ✓':'Conta atualizada ✓',false);
 };
 $('acDel').onclick=()=>{
@@ -458,7 +458,7 @@ function openBox(id){
   bxEmoji=b?b.emoji:'🐷';
   $('bxT').textContent=b?'Editar cofre':'Novo cofre';
   $('bxName').value=b?b.name:'';$('bxBy').value=b&&b.by||'';$('bxGoal').value=b&&b.goal?groupInt(Number.isInteger(b.goal)?String(b.goal):b.goal.toFixed(2).replace('.',',')):'';
-  $('bxInv').checked=!!(b&&b.invest);$('bxRate').value=b&&b.rate?String(b.rate).replace('.',','):'';$('bxRateRow').hidden=!$('bxInv').checked;$('bxMsg').textContent='';$('bxDel').hidden=!b;$('bxDel').textContent='Excluir cofre';
+  $('bxInv').checked=!!(b&&b.invest);$('bxInTot').checked=!!(b&&b.inTot===true);$('bxRate').value=b&&b.rate?String(b.rate).replace('.',','):'';$('bxRateRow').hidden=!$('bxInv').checked;$('bxMsg').textContent='';$('bxDel').hidden=!b;$('bxDel').textContent='Excluir cofre';
   drawBxPal();openSh('bxSheet');if(!b)setTimeout(()=>$('bxName').focus(),60);
 }
 $('bxAdd').onclick=()=>openBox(null);
@@ -468,8 +468,8 @@ $('bxSave').onclick=()=>{
   const bad=!name?'Dê um nome ao cofre.':/["<>&\\]/.test(name)?'Não use os caracteres " < > & \\':'';
   if(bad){$('bxMsg').textContent=bad;return}
   const novo=!bxEditing;
-  if(bxEditing)Object.assign(boxById(bxEditing),{name,goal,by:$('bxBy').value||'',emoji:bxEmoji,invest:$('bxInv').checked,rate:$('bxInv').checked?(parseAmount($('bxRate').value)||0):0});
-  else db.box.push({id:'b'+newId(),name,goal,by:$('bxBy').value||'',emoji:bxEmoji,invest:$('bxInv').checked,rate:$('bxInv').checked?(parseAmount($('bxRate').value)||0):0,movs:[]});
+  if(bxEditing)Object.assign(boxById(bxEditing),{name,goal,by:$('bxBy').value||'',emoji:bxEmoji,invest:$('bxInv').checked,inTot:$('bxInTot').checked,rate:$('bxInv').checked?(parseAmount($('bxRate').value)||0):0});
+  else db.box.push({id:'b'+newId(),name,goal,by:$('bxBy').value||'',emoji:bxEmoji,invest:$('bxInv').checked,inTot:$('bxInTot').checked,rate:$('bxInv').checked?(parseAmount($('bxRate').value)||0):0,movs:[]});
   save();closeSh('bxSheet');render();toast(novo?'Cofre criado ✓':'Cofre atualizado ✓',false);
 };
 $('bxDel').onclick=()=>{
