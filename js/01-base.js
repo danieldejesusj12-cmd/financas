@@ -60,7 +60,7 @@ function genRec(){
 }
 let cur=new Date();cur.setDate(1);
 let listAll=false;
-let type='out',cat=null,dateMode='today',lastAdded=null,toastT;
+let type='out',cat=null,dateMode='today',lastAdded=null,flashId=null,toastT;
 let destMode='digital';   // 'cash' = Dinheiro (carteira) · 'digital' = conta bancária · 'none' = sem ligar a nenhuma conta
 let editing=null; // {kind:'tx'|'rec', id, orig} quando estiver corrigindo um lançamento
 const $=id=>document.getElementById(id);
@@ -177,7 +177,7 @@ function submit(){
     const r={id:'r'+newId(),type,desc:t.desc,amount:v,cat,day:+t.date.slice(8),start:t.date.slice(0,7),...(t.dest?{dest:t.dest}:{})};
     db.rec.push(r);t.recId=r.id;
   }
-  db.tx.push(t);save();lastAdded=t.id;
+  db.tx.push(t);save();lastAdded=t.id;flashId=t.id;setTimeout(()=>{flashId=null},900);
   if($('rep').checked){$('rep').checked=false;repHint()}
   genRec();
   const d=new Date(t.date+'T00:00');cur=new Date(d.getFullYear(),d.getMonth(),1);
@@ -338,7 +338,7 @@ function render(){
     bal/tin>=0.2?'🎉 Ótimo! Você está guardando mais de 20% do que ganha.':'👍 Está no azul, mas tente guardar ao menos 20% do que ganha.';
 
   const shownList=listAll?list:list.slice(0,5);
-  $('list').innerHTML=list.length?shownList.map(x=>`<div class="sw"><div class="swbg"><span>✎ Editar</span><span>🗑 Excluir</span></div><div class="item tap${editing&&editing.kind==='tx'&&editing.id==x.id?' editing':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Editar ${esc(x.desc)||x.cat}"><div class="ic">${icon(x.type,x.cat)}</div>
+  $('list').innerHTML=list.length?shownList.map(x=>`<div class="sw"><div class="swbg"><span>✎ Editar</span><span>🗑 Excluir</span></div><div class="item tap${editing&&editing.kind==='tx'&&editing.id==x.id?' editing':''}${x.id===flashId?' new':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Editar ${esc(x.desc)||x.cat}"><div class="ic">${icon(x.type,x.cat)}</div>
     <div class="t"><div>${esc(x.desc)||x.cat}</div><div>${x.cat} · ${x.date.slice(8)}/${x.date.slice(5,7)}${x.recId?' <span class="badge">🔁 mensal</span>':''}${x.dest&&acById(x.dest)?` <span class="badge">${x.type==='in'?'→':'←'} ${esc(acById(x.dest).name)}</span>`:''}${x.card&&cardById(x.card)?` <span class="badge">💳 ${esc(cardById(x.card).name)}${x.inst?` ${x.inst.k}/${x.inst.n}`:''}</span>`:''}</div></div>
     <div class="val ${x.type}">${x.type==='out'?'−':'+'}${brl(x.amount)}</div>
     <button class="del" aria-label="Excluir" data-id="${x.id}">✕</button></div></div>`).join('')

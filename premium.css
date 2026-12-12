@@ -1,0 +1,192 @@
+/* ==========================================================================
+   TáPago · tema Minimalista
+   Grafite neutro, um único destaque discreto, verde e vermelho suaves.
+   Carrega depois do styles.css e substitui o visual "vidro colorido".
+   ========================================================================== */
+:root{
+  --bg:#0d0e11;--card:#14161a;--card2:#1b1d22;--tx:#eceef2;--mut:#8a8f9b;
+  --bd:rgba(255,255,255,.08);--hair:rgba(255,255,255,.06);
+  --in:#7cc4a0;--out:#e58a8a;--green:#7cc4a0;
+  --cyan:#aab4c6;--brand:#aab4c6;
+  --edge:none;--glass-hi:none;
+  --ease:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.45,0,.2,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+}
+body{background:var(--bg);font-feature-settings:"tnum" 1;letter-spacing:-.01em}
+body::before{display:none}
+
+/* ---------- barra superior ---------- */
+header{background:rgba(13,14,17,.86);border-bottom:1px solid var(--hair);box-shadow:none;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+header h1{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--tx)}
+header h1 span{color:var(--mut);background:none;-webkit-text-fill-color:currentColor}
+.month span{font-weight:600;font-size:14px}
+.month button,.del{color:var(--mut)}
+.month button:hover,.del:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+.hbtns button{background:none!important;border:0!important;box-shadow:none!important;color:var(--mut)!important}
+.hbtns button:hover{color:var(--tx)!important;background:rgba(255,255,255,.06)!important}
+
+/* ---------- superfícies: planas, sem sombra nem brilho ---------- */
+main{gap:12px;padding-top:6px}
+.card,.pulse,.daily{background:var(--card);border:1px solid var(--hair);border-radius:20px;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.card::before{display:none}
+.pulse,.daily{padding:14px 16px 12px}
+h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.hint{color:var(--mut)}
+
+/* ---------- saldo: o número em destaque, sem caixa ---------- */
+.hero.card{background:none;border:0;border-radius:0;box-shadow:none;padding:14px 4px 2px;overflow:visible}
+.hero.card::before,.hero.card::after{display:none}
+.hero small,.hero #herolabel{color:var(--mut);font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:none}
+.hero .big{font-size:clamp(40px,13vw,52px);font-weight:600;letter-spacing:-.04em;margin:2px 0 6px;line-height:1.05;color:var(--tx);
+  background:none;-webkit-text-fill-color:currentColor}
+.hero .big.out{color:var(--out)}
+.hero .hint{font-size:13px;color:var(--mut)}
+.hero .two{display:flex;gap:18px;margin-top:12px}
+.hero .two span{background:none;border:0;padding:0;display:flex;flex-direction:row;align-items:baseline;gap:7px;
+  font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut)}
+.hero .two b{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.hero .fc,.hero .xsum{font-size:12.5px;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:400;margin-top:8px}
+.hero .fc small,.hero .xsum small{text-transform:none;letter-spacing:0;font-weight:400;font-size:inherit}
+
+/* ---------- limite do dia ---------- */
+.pl-info{color:var(--mut);font-size:13px}
+.pl-info b{color:var(--tx);font-weight:600}
+.pl-goal{background:none!important;border:1px solid var(--hair)!important;filter:grayscale(1);opacity:.8}
+.pl-goal.on{border-color:var(--bd)!important;opacity:1}
+.pl-axis{color:var(--mut)}
+.pl-meter{height:4px;background:rgba(255,255,255,.07)}
+.pl-meter i{background:var(--tx);opacity:.85}
+.pl-meter.warn i{background:#d9b46a}.pl-meter.over i{background:var(--out)}
+.pl-meter b{background:var(--mut)}
+.dl-stats span{background:none;border:0;padding:6px 0 2px;box-shadow:none}
+.dl-stats small{font-size:11.5px;font-weight:500;color:var(--mut)}
+.dl-stats b{font-size:20px;font-weight:600}
+
+/* ---------- boas-vindas: uma linha ---------- */
+.tour{text-align:left;padding:0 4px}
+.tour-title{font-size:12.5px;font-weight:500;color:var(--mut);display:inline}
+.tour .tour-arrow{display:inline-block;margin:0 0 0 4px;padding:2px 8px;vertical-align:middle}
+.tour-body ol{color:var(--mut);margin-left:0}
+.tour-body button{background:var(--tx);color:var(--bg)}
+
+/* ---------- novo lançamento ---------- */
+#entry{padding:16px}
+.seg{background:rgba(255,255,255,.04);border:0;box-shadow:none;padding:3px}
+.seg button:not(.on){color:var(--mut)}
+.seg button.on{color:#fff}
+.thumb::before{box-shadow:none}
+.thumb.in::before{background:#4f9c7b}
+.thumb.out::before{background:#c96a6f}
+.seg button.on.in,.seg button.on.out{color:#fff}
+.amount{border-bottom:1px solid var(--bd)}
+.amount b{color:var(--mut);font-weight:500}
+.amount input,#entry .amount input{font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.amount input::placeholder{color:rgba(255,255,255,.14)}
+#entry .amount:focus-within{border-bottom-color:var(--tx)}
+.chip{background:rgba(255,255,255,.035);border:1px solid transparent;box-shadow:none;border-radius:16px}
+.chip em{color:var(--mut);font-weight:500}
+.chip.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.4);box-shadow:none}
+.chip.on em{color:var(--tx)}
+.row2 input,.dates button,.rep{background:rgba(255,255,255,.04);border:1px solid transparent;box-shadow:none;border-radius:12px}
+.row2 input:focus{box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+.dates button.on{background:rgba(255,255,255,.12);color:var(--tx);border-color:transparent}
+.dpwrap:focus-within button{box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+.editcats{color:var(--mut)}.editcats:hover{color:var(--tx)}
+.rep input,.cf-ess input{accent-color:#c9ced8}
+.editbar{background:rgba(255,255,255,.06);border-color:var(--bd);color:var(--tx)}
+.item.editing{background:rgba(255,255,255,.05);box-shadow:none}
+
+/* botão principal: claro e liso */
+.save,.kp-ok{background:var(--tx);color:var(--bg);border:0;font-weight:600;box-shadow:none;letter-spacing:-.01em}
+.save:active,.kp-ok:active{background:#fff;filter:none}
+.kp-k{background:rgba(255,255,255,.05);border:0;box-shadow:none;border-radius:12px;font-weight:500}
+.kp-k:active{background:rgba(255,255,255,.14)}
+.cf-sec{border-color:var(--bd)}
+
+/* ---------- listas ---------- */
+.item{border-bottom:1px solid var(--hair);gap:12px}
+.item .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.05);border:0;box-shadow:none;font-size:19px}
+.item .t div:first-child{font-weight:500;font-size:15px}
+.item .t div:last-child{font-size:12.5px}
+.item .val{font-weight:600;font-size:15px}
+.item.tap:hover{background:rgba(255,255,255,.03)}
+.bar{background:rgba(255,255,255,.07);height:4px}
+.bar i{background:var(--tx);opacity:.8}
+.ok i{background:var(--in);opacity:1}.warn i{background:#d9b46a;opacity:1}.bad i{background:var(--out);opacity:1}
+details,.item{border-bottom-color:var(--hair)}
+.mini{background:none;border:1px solid var(--hair);color:var(--mut);font-weight:500;font-size:12.5px}
+.mini:hover{color:var(--tx);border-color:var(--bd)}
+.more,.bx-tr{background:rgba(255,255,255,.04);border:0;color:var(--tx);border-radius:14px}
+.opt-seg{background:rgba(255,255,255,.04);border:0}
+.opt-seg button.on{background:rgba(255,255,255,.12);color:var(--tx);box-shadow:none}
+.tagi{color:var(--mut);border-color:var(--bd)}
+.tools button{background:none;border:1px solid var(--hair);box-shadow:none}
+
+/* ---------- Carteira, cartões e contas ---------- */
+.sum small{color:var(--mut);letter-spacing:.02em;font-size:12px;font-weight:500;text-transform:none}
+.big2{font-weight:600;letter-spacing:-.04em;color:var(--tx);background:none;-webkit-text-fill-color:currentColor}
+.ac-item{border-bottom-color:var(--hair)}
+.ac-v{font-weight:600}
+.ac-dot{box-shadow:none;filter:saturate(.7)}
+.cd-edit{background:rgba(255,255,255,.05)}
+.sec-h{color:var(--mut);font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:500}
+
+/* ---------- barra de abas: simples, fixa embaixo ---------- */
+#tabbar{background:rgba(20,22,26,.92);border:1px solid var(--hair);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px -8px rgba(0,0,0,.6)}
+#tabbar::before{display:none}
+#tabbar button{color:var(--mut);font-weight:500;letter-spacing:0}
+#tabbar button.on{color:var(--tx)}
+#tabbar button span{filter:grayscale(1) brightness(1.15);opacity:.6}
+#tabbar button.on span{filter:grayscale(.2);opacity:1}
+.tthumb::before{background:rgba(255,255,255,.08);box-shadow:none}
+.tthumb.drag::before{box-shadow:0 0 0 5px rgba(255,255,255,.04)}
+
+/* ---------- painéis e avisos ---------- */
+.sheet-bg{background:rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet-card{background:#15171c;border:1px solid var(--hair);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet-card::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin:-12px auto 14px}
+.shi{background:rgba(255,255,255,.04);border:1px solid transparent;box-shadow:none}
+.shi.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.4)}
+.shi i{background:var(--tx);color:var(--bg)}
+.cf-icon,.cf-pal button{background:rgba(255,255,255,.05);border-color:transparent;box-shadow:none}
+.cf-pal button.on{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+.cf-top input:focus,.cf-emo:focus,.fld input:focus,.fld select:focus,.sr-in:focus{outline:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+.cf-ess{background:rgba(255,255,255,.04);border:0}
+input,select{color-scheme:dark}
+.fld input,.fld select,.sr-in,.sr-f select{background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:12px;color:var(--tx)}
+#toast{background:#23262d;color:var(--tx);border:1px solid var(--bd);box-shadow:0 12px 30px -8px rgba(0,0,0,.7);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+#toast button{color:var(--tx);opacity:.7}
+.invalid{outline-color:var(--out)}
+
+/* ==========================================================================
+   Animações: curtas, suaves e com função (mostram o que mudou)
+   ========================================================================== */
+/* cada tela entra com um leve deslize; os blocos aparecem em sequência curta */
+@keyframes view-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view>*{animation:view-in .42s var(--ease) both}
+.view>*:nth-child(2){animation-delay:.03s}.view>*:nth-child(3){animation-delay:.06s}
+.view>*:nth-child(4){animation-delay:.09s}.view>*:nth-child(5){animation-delay:.12s}
+.view>*:nth-child(n+6){animation-delay:.15s}
+/* lançamento recém-salvo: a linha entra e destaca por um instante */
+@keyframes item-new{from{background:rgba(255,255,255,.1);transform:translateY(-6px);opacity:0}60%{background:rgba(255,255,255,.06)}to{background:transparent;transform:none;opacity:1}}
+.item.new,.item.added{animation:item-new .8s var(--ease) both}
+/* o valor do saldo muda de cor com suavidade */
+.hero .big{transition:color .4s var(--ease-io)}
+/* feedback de toque nos controles */
+button,.chip,.item.tap,.ac-item{-webkit-tap-highlight-color:transparent}
+.chip:active,.mini:active,.dates button:active,.shi:active{transform:scale(.96)}
+.save:active,.kp-k:active{transform:scale(.97)}
+.chip,.mini,.dates button,.shi{transition:transform .2s var(--ease),background .25s var(--ease-io),border-color .25s var(--ease-io)}
+/* painéis sobem e o fundo escurece junto */
+.sheet-card{animation:rise .45s var(--ease)}
+.sheet-bg{animation:fade .3s var(--ease-io)}
+@media(prefers-reduced-motion:reduce){.view>*,.item.new,.item.added{animation:none!important}}
+
+/* tecla OK do teclado: a mesma cor do botão principal */
+.kp-k.kp-ok{background:var(--tx);color:var(--bg);font-weight:600}
+.kp-k.kp-ok:active{background:#fff}

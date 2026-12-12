@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#00040A">
+<meta name="theme-color" content="#0D0E11">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>TáPago</title>
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="premium.css?v=27">
 </head>
 <body>
 <div id="app">
@@ -42,14 +43,27 @@
     </button>
   </section>
 
-  <section class="pulse" id="pulse" aria-label="Linha do tempo do mês">
-    <div class="pl-top">
-      <div class="pl-info" id="plInfo"></div>
-      <button type="button" class="pl-goal" id="chBtn" aria-label="Opções do gráfico" title="Opções do gráfico">📊</button>
-    </div>
-    <div class="pl-bars" id="plBars"></div>
-    <div class="pl-axis"><span id="plStart">1</span><span class="pl-leg" id="plLeg"></span><span id="plEnd"></span></div>
+  <section class="card hero">
+    <small id="herolabel">Sobrou neste mês</small>
+    <div class="big" id="tbal"></div>
+    <div class="hint" id="heromsg"></div>
+    <div class="two"><span>Entrou<b class="in" id="tin"></b></span><span>Saiu<b class="out" id="tout"></b></span></div>
+    <div class="fc" id="fc" hidden></div>
+    <div class="xsum" id="xsum" hidden></div>
   </section>
+
+  <section class="daily" id="daily" aria-label="Quanto posso gastar por dia">
+    <div class="pl-top">
+      <div class="pl-info" id="dlInfo"></div>
+      <button type="button" class="pl-goal" id="limBtn" aria-label="Limite de gastos do mês" title="Limite de gastos do mês">🎯</button>
+    </div>
+    <div class="pl-meter" id="plMeter" hidden role="img" aria-label="Quanto do limite do mês já foi usado"><i id="plMeterFill"></i><b id="plMeterTick" title="Onde você deveria estar hoje"></b></div>
+    <div class="dl-stats" id="dlStats" hidden>
+      <span><small>Posso gastar por dia</small><b id="dlDay"></b></span>
+      <span><small>Resta no mês</small><b id="dlRest"></b></span>
+    </div>
+  </section>
+
 
   <div class="remind" id="remind" hidden></div>
   <div class="bkrow" id="bkRemind" hidden></div>
@@ -79,32 +93,23 @@
     <button class="save" id="save">Salvar gasto</button>
   </section>
 
-  <section class="daily" id="daily" aria-label="Quanto posso gastar por dia">
-    <div class="pl-top">
-      <div class="pl-info" id="dlInfo"></div>
-      <button type="button" class="pl-goal" id="limBtn" aria-label="Limite de gastos do mês" title="Limite de gastos do mês">🎯</button>
-    </div>
-    <div class="pl-meter" id="plMeter" hidden role="img" aria-label="Quanto do limite do mês já foi usado"><i id="plMeterFill"></i><b id="plMeterTick" title="Onde você deveria estar hoje"></b></div>
-    <div class="dl-stats" id="dlStats" hidden>
-      <span><small>Posso gastar por dia</small><b id="dlDay"></b></span>
-      <span><small>Resta no mês</small><b id="dlRest"></b></span>
-    </div>
-  </section>
 
-  <section class="card hero">
-    <small id="herolabel">Sobrou neste mês</small>
-    <div class="big" id="tbal"></div>
-    <div class="hint" id="heromsg"></div>
-    <div class="two"><span>Entrou<b class="in" id="tin"></b></span><span>Saiu<b class="out" id="tout"></b></span></div>
-    <div class="fc" id="fc" hidden></div>
-    <div class="xsum" id="xsum" hidden></div>
-  </section>
+
 
   <section class="card">
     <div class="chd"><h2>Lançamentos do mês</h2><button type="button" class="mini" id="srBtn" aria-label="Buscar lançamentos" title="Buscar">🔍</button></div>
     <p class="hint" style="margin:-6px 0 4px">Toque em um lançamento para corrigir.</p>
     <div id="list"></div>
     <button type="button" class="more" id="listMore" hidden></button>
+  </section>
+
+  <section class="pulse" id="pulse" aria-label="Linha do tempo do mês">
+    <div class="pl-top">
+      <div class="pl-info" id="plInfo"></div>
+      <button type="button" class="pl-goal" id="chBtn" aria-label="Opções do gráfico" title="Opções do gráfico">📊</button>
+    </div>
+    <div class="pl-bars" id="plBars"></div>
+    <div class="pl-axis"><span id="plStart">1</span><span class="pl-leg" id="plLeg"></span><span id="plEnd"></span></div>
   </section>
 
   <section class="card" id="recCard" hidden>
@@ -450,10 +455,10 @@
 
 <div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
 
-<script defer src="js/01-base.js?v=22"></script>
-<script defer src="js/02-linha-do-tempo.js?v=22"></script>
-<script defer src="js/03-abas.js?v=22"></script>
-<script defer src="js/04-inicio.js?v=22"></script>
+<script defer src="js/01-base.js?v=27"></script>
+<script defer src="js/02-linha-do-tempo.js?v=27"></script>
+<script defer src="js/03-abas.js?v=27"></script>
+<script defer src="js/04-inicio.js?v=27"></script>
 
 </body>
 </html>

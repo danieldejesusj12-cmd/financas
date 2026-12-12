@@ -146,12 +146,12 @@ function drawPulse(){
   if(showLine){
     if(cum){
       const pts=[[0,C]];for(let i=0;i<N;i++)pts.push([xc(i),C+hhD(allow*(i+1))]);
-      quota=`<path d="${pts.map((p,i)=>(i?'L':'M')+fx(p[0])+' '+fx(p[1])).join(' ')}" fill="none" stroke="#ffb020" stroke-width="1.4" stroke-dasharray="4 3" opacity=".9"/>`
-           +`<text class="pl-t" x="${W-2}" y="${fx(C+hhD(allow*N)-3)}" text-anchor="end" fill="#ffb020">${brl0(allow*N)}</text>`;
+      quota=`<path d="${pts.map((p,i)=>(i?'L':'M')+fx(p[0])+' '+fx(p[1])).join(' ')}" fill="none" stroke="#d9b46a" stroke-width="1.4" stroke-dasharray="4 3" opacity=".9"/>`
+           +`<text class="pl-t" x="${W-2}" y="${fx(C+hhD(allow*N)-3)}" text-anchor="end" fill="#d9b46a">${brl0(allow*N)}</text>`;
     }else{
       const yl=C+hhD(allow);
-      quota=`<line x1="0" x2="${W}" y1="${fx(yl)}" y2="${fx(yl)}" stroke="#ffb020" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>`
-           +`<text class="pl-t" x="${W-2}" y="${fx(yl-3)}" text-anchor="end" fill="#ffb020">${brl0(allow)}${per==='year'?'/mês':'/dia'}</text>`;
+      quota=`<line x1="0" x2="${W}" y1="${fx(yl)}" y2="${fx(yl)}" stroke="#d9b46a" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>`
+           +`<text class="pl-t" x="${W-2}" y="${fx(yl-3)}" text-anchor="end" fill="#d9b46a">${brl0(allow)}${per==='year'?'/mês':'/dia'}</text>`;
       for(let i=0;i<last;i++)if(A.v[i]>allow+0.005)over+=`<rect x="${fx(i/N*W)}" y="${C}" width="${fx(W/N)}" height="${H-C}" fill="rgba(255,69,58,.14)"/>`;
     }
   }
@@ -165,7 +165,7 @@ function drawPulse(){
     if(big){
       const bx=xc(big.i),by=C+hhD(D[big.i]),right=bx<W*0.55;
       const txt=(big.t.length>14?big.t.slice(0,13)+'…':big.t)+' '+brl0(big.a);
-      bigMark=`<circle cx="${fx(bx)}" cy="${fx(by)}" r="3.2" fill="#fff" stroke="#ff453a" stroke-width="1.6"/>`
+      bigMark=`<circle cx="${fx(bx)}" cy="${fx(by)}" r="3.2" fill="#fff" stroke="#e58a8a" stroke-width="1.6"/>`
              +`<text class="pl-t" x="${fx(right?bx+6:bx-6)}" y="${fx(Math.min(H-3,by+3.5))}" text-anchor="${right?'start':'end'}" fill="rgba(255,255,255,.88)">${esc(txt)}</text>`;
     }
   }
@@ -174,22 +174,22 @@ function drawPulse(){
   const si=pulseSel?pulseSel-1:null;
   const dots=[];
   if(si!==null&&si<lastC){
-    if(U[si]>0)dots.push([xc(si),C-hhU(U[si]),'#16f06a']);
-    if(D[si]>0)dots.push([xc(si),C+hhD(D[si]),'#ff453a']);
+    if(U[si]>0)dots.push([xc(si),C-hhU(U[si]),'#7cc4a0']);
+    if(D[si]>0)dots.push([xc(si),C+hhD(D[si]),'#e58a8a']);
     if(!dots.length)dots.push([xc(si),C,'#fff']);
   }
   const svg=`<svg class="pl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
     <defs>
-      <linearGradient id="plgU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${C}"><stop offset="0" stop-color="#16f06a" stop-opacity=".55"/><stop offset="1" stop-color="#16f06a" stop-opacity="0"/></linearGradient>
-      <linearGradient id="plgD" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${C}"><stop offset="0" stop-color="#ff453a" stop-opacity=".55"/><stop offset="1" stop-color="#ff453a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="plgU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${C}"><stop offset="0" stop-color="#7cc4a0" stop-opacity=".55"/><stop offset="1" stop-color="#7cc4a0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="plgD" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${C}"><stop offset="0" stop-color="#e58a8a" stop-opacity=".55"/><stop offset="1" stop-color="#e58a8a" stop-opacity="0"/></linearGradient>
     </defs>
     ${over}
     ${last>0?`<line x1="0" x2="${fx(xt)}" y1="${C}" y2="${C}" stroke="rgba(255,255,255,.32)" stroke-width="1"/>`:''}
     ${last<N?`<line x1="${fx(xt)}" x2="${W}" y1="${C}" y2="${C}" stroke="rgba(255,255,255,.28)" stroke-width="1" stroke-dasharray="2 4"/>`:''}
-    ${gUp?`<path d="${gUp}" fill="none" stroke="#16f06a" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>`:''}
-    ${gDn?`<path d="${gDn}" fill="none" stroke="#ff453a" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>`:''}
-    ${hasUp?`<path d="${upD} L${fx(xe)} ${C} L0 ${C} Z" fill="url(#plgU)"/><path d="${upD}" fill="none" stroke="#16f06a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:''}
-    ${hasDn?`<path d="${dnD} L${fx(xe)} ${C} L0 ${C} Z" fill="url(#plgD)"/><path d="${dnD}" fill="none" stroke="#ff453a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+    ${gUp?`<path d="${gUp}" fill="none" stroke="#7cc4a0" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>`:''}
+    ${gDn?`<path d="${gDn}" fill="none" stroke="#e58a8a" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>`:''}
+    ${hasUp?`<path d="${upD} L${fx(xe)} ${C} L0 ${C} Z" fill="url(#plgU)"/><path d="${upD}" fill="none" stroke="#7cc4a0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+    ${hasDn?`<path d="${dnD} L${fx(xe)} ${C} L0 ${C} Z" fill="url(#plgD)"/><path d="${dnD}" fill="none" stroke="#e58a8a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`:''}
     ${quota}
     ${bigMark}
     ${pulseSel?`<line x1="${fx(xc(pulseSel-1))}" x2="${fx(xc(pulseSel-1))}" y1="0" y2="${H}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`:''}

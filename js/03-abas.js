@@ -303,7 +303,7 @@ $('pcSave').onclick=()=>{
    CAIXINHA (dinheiro guardado e investido)
    ========================================================= */
 const BOX_EMOJIS=['🐷','💰','🏦','📈','🆘','🏖️','✈️','🚗','🏠','🎓','🎁','💍','👶','🛠️'];
-const BOX_COLORS=['#19d3ff','#16f06a','#ffb020','#a78bfa','#f472b6','#fb923c','#60a5fa','#34d399'];
+const BOX_COLORS=['#19d3ff','#7cc4a0','#d9b46a','#a78bfa','#f472b6','#fb923c','#60a5fa','#34d399'];
 const boxBal=b=>b.movs.reduce((a,x)=>a+(x.type==='wd'?-x.amount:x.amount),0);
 const boxYield=b=>b.movs.filter(x=>x.type==='yield').reduce((a,x)=>a+x.amount,0);
 const bxOpen=new Set();
@@ -404,8 +404,8 @@ function renderBox(){
     const xy=pts.map((p,i)=>[i/(pts.length-1)*W,H-6-(p.v-mn)/((mx-mn)||1)*(H-14)]);
     const line=monoCurve(xy),dif=pts[5].v-pts[0].v;
     $('bxEvo').innerHTML=`Evolução em 6 meses: <b class="${dif>=0?'in':'out'}">${dif>=0?'+':'−'}${brl0(Math.abs(dif))}</b>
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19d3ff" stop-opacity=".45"/><stop offset="1" stop-color="#19d3ff" stop-opacity="0"/></linearGradient></defs>
-      <path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#bxg)"/><path d="${line}" fill="none" stroke="#19d3ff" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6bb" stop-opacity=".45"/><stop offset="1" stop-color="#9aa6bb" stop-opacity="0"/></linearGradient></defs>
+      <path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#bxg)"/><path d="${line}" fill="none" stroke="#9aa6bb" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       <div class="ax">${pts.map(p=>`<span>${p.m}</span>`).join('')}</div>`;
   }
   $('bxList').innerHTML=db.box.length?bals.map(({b,bal},ix)=>{

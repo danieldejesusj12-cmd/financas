@@ -194,14 +194,14 @@ swipeRows($('blList'),'.bill',row=>toggleBill(row.dataset.b),row=>openBill(row.d
 $('list').addEventListener('click',e=>{if(e.target.closest('[data-act="novo"]')){appEl.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{$('amount').focus();$('amount').click()},350)}});
 
 /* ---------- aparência: tema, cor de destaque e vibração ---------- */
-const ACCENTS=[{id:'padrao',n:'Padrão',a:'#19d3ff',b:'#16f06a'},{id:'roxo',n:'Roxo',a:'#a78bfa',b:'#f472b6'},{id:'laranja',n:'Laranja',a:'#fb923c',b:'#facc15'},{id:'azul',n:'Azul',a:'#60a5fa',b:'#22d3ee'}];
+const ACCENTS=[{id:'padrao',n:'Grafite',a:'#aab4c6',b:'#7d889c'},{id:'roxo',n:'Lavanda',a:'#b4a8d6',b:'#8d80b8'},{id:'laranja',n:'Areia',a:'#d4b896',b:'#b09572'},{id:'azul',n:'Névoa',a:'#9db8d9',b:'#738fb3'}];
 function applyTheme(){
   const t=db.prefs.theme||'dark',acc=ACCENTS.find(a=>a.id===(db.prefs.accent||'padrao'))||ACCENTS[0];
   const light=t==='light'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
   document.documentElement.classList.toggle('light',light);
   const st=document.documentElement.style;
   st.setProperty('--cyan',acc.a);st.setProperty('--brand',`linear-gradient(100deg,${acc.a} 0%,${acc.b} 100%)`);
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',light?'#f3f5f9':'#00040A');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',light?'#f3f5f9':'#0D0E11');
 }
 function syncAppearance(){
   const t=db.prefs.theme||'dark',a=db.prefs.accent||'padrao';
@@ -232,3 +232,22 @@ function runShortcut(){
 
 genRec();setType('out');render();runShortcut();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- saldo: o número "rola" até o novo valor, mostrando o que mudou ---------- */
+(()=>{
+  const el=$('tbal');if(!el||!window.MutationObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const num=t=>{const m=t.replace(/\s|R\$|\u00a0/g,'').replace(/\./g,'').replace(',','.');const n=parseFloat(m);return isFinite(n)?n:null};
+  let prev=null,raf=0,busy=false;
+  new MutationObserver(()=>{
+    if(busy)return;const txt=el.textContent,to=num(txt);
+    if(to===null){prev=null;return}
+    const from=prev;prev=to;
+    if(from===null||Math.abs(to-from)<0.005)return;
+    cancelAnimationFrame(raf);const t0=performance.now(),D=520;
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+      busy=true;el.textContent=k<1?brl(from+(to-from)*e):txt;busy=false;
+      if(k<1)raf=requestAnimationFrame(step);
+    };raf=requestAnimationFrame(step);
+  }).observe(el,{childList:true,characterData:true,subtree:true});
+})();
