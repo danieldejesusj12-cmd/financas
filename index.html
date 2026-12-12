@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00040A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TáPago">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>TáPago</title>
+<link rel="stylesheet" href="styles.css?v=22">
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>Tá<span>Pago</span></h1>
+  <div class="month"><button id="prev" aria-label="Mês anterior">‹</button><span id="mlabel"></span><button id="next" aria-label="Próximo mês">›</button></div>
+  <div class="hbtns"><button type="button" id="hpBtn" aria-label="Dicas e dúvidas">?</button><button type="button" id="stBtn" aria-label="Ajustes e backup">⚙</button></div>
+</header>
+
+<main>
+<div class="view" id="viewHome">
+  <section class="tour" id="tour">
+    <h2 class="tour-title">Bem-vindo. É bem simples.</h2>
+    <div class="tour-body" id="tourBody">
+      <div>
+        <ol>
+          <li>Escolha <b>Gasto</b> ou <b>Ganho</b>.</li>
+          <li>Digite o <b>valor</b> e toque na <b>categoria</b>.</li>
+          <li>Toque em <b>Salvar</b>. Leva 5 segundos.</li>
+        </ol>
+        <button type="button" id="tourok">Entendi</button>
+      </div>
+    </div>
+    <button type="button" class="tour-arrow" id="tourToggle" aria-expanded="false" aria-controls="tourBody" aria-label="Mostrar ou ocultar as instruções">
+      <svg class="chev" aria-hidden="true" viewBox="0 0 24 8" width="26" height="9"><path d="M2 1.5 12 6.5 22 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <section class="pulse" id="pulse" aria-label="Linha do tempo do mês">
+    <div class="pl-top">
+      <div class="pl-info" id="plInfo"></div>
+      <button type="button" class="pl-goal" id="chBtn" aria-label="Opções do gráfico" title="Opções do gráfico">📊</button>
+    </div>
+    <div class="pl-bars" id="plBars"></div>
+    <div class="pl-axis"><span id="plStart">1</span><span class="pl-leg" id="plLeg"></span><span id="plEnd"></span></div>
+  </section>
+
+  <div class="remind" id="remind" hidden></div>
+  <div class="bkrow" id="bkRemind" hidden></div>
+
+  <section class="card" id="entry">
+    <h2 class="sr">Novo lançamento</h2>
+    <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button type="button" id="editCancel">Cancelar</button></div>
+    <div class="seg">
+      <span class="thumb out" id="thumb"></span>
+      <button type="button" class="in" id="bIn">Ganho</button>
+      <button type="button" class="on out" id="bOut">Gasto</button>
+    </div>
+    <label class="amount"><b>R$</b><input id="amount" inputmode="none" enterkeyhint="done" placeholder="0,00" autocomplete="off" aria-label="Valor"></label>
+    <div class="kp" id="kp"><div class="kp-in"><div class="kp-grid" id="kpGrid" role="group" aria-label="Teclado numérico"></div></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="dest" id="destRow"><div class="dest-top"><small id="destLab">Entrou em</small><div id="destChips" role="group" aria-label="Dinheiro ou digital"></div></div></div>
+    <div class="metaRow"><div class="err" id="err"></div><button type="button" class="editcats" id="editCats">✎ Editar categorias</button></div>
+    <div class="row2">
+      <input id="desc" placeholder="Nota" aria-label="Nota (opcional)" maxlength="60" autocomplete="off">
+      <div class="dates">
+        <button type="button" id="dToday" class="on">Hoje</button>
+        <button type="button" id="dYest">Ontem</button>
+        <span class="dpwrap"><button type="button" id="dOther" tabindex="-1" aria-hidden="true">📅</button><input type="date" id="dPick" aria-label="Escolher outra data"></span>
+      </div>
+    </div>
+    <label class="rep" id="repRow"><input type="checkbox" id="rep"><span>🔁 Repetir todo mês<small id="repHint">Para contas fixas, como aluguel e salário.</small></span></label>
+    <button class="save" id="save">Salvar gasto</button>
+  </section>
+
+  <section class="daily" id="daily" aria-label="Quanto posso gastar por dia">
+    <div class="pl-top">
+      <div class="pl-info" id="dlInfo"></div>
+      <button type="button" class="pl-goal" id="limBtn" aria-label="Limite de gastos do mês" title="Limite de gastos do mês">🎯</button>
+    </div>
+    <div class="pl-meter" id="plMeter" hidden role="img" aria-label="Quanto do limite do mês já foi usado"><i id="plMeterFill"></i><b id="plMeterTick" title="Onde você deveria estar hoje"></b></div>
+    <div class="dl-stats" id="dlStats" hidden>
+      <span><small>Posso gastar por dia</small><b id="dlDay"></b></span>
+      <span><small>Resta no mês</small><b id="dlRest"></b></span>
+    </div>
+  </section>
+
+  <section class="card hero">
+    <small id="herolabel">Sobrou neste mês</small>
+    <div class="big" id="tbal"></div>
+    <div class="hint" id="heromsg"></div>
+    <div class="two"><span>Entrou<b class="in" id="tin"></b></span><span>Saiu<b class="out" id="tout"></b></span></div>
+    <div class="fc" id="fc" hidden></div>
+    <div class="xsum" id="xsum" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="chd"><h2>Lançamentos do mês</h2><button type="button" class="mini" id="srBtn" aria-label="Buscar lançamentos" title="Buscar">🔍</button></div>
+    <p class="hint" style="margin:-6px 0 4px">Toque em um lançamento para corrigir.</p>
+    <div id="list"></div>
+    <button type="button" class="more" id="listMore" hidden></button>
+  </section>
+
+  <section class="card" id="recCard" hidden>
+    <h2>Recorrentes</h2>
+    <p class="hint" style="margin-top:0">Entram sozinhos todo mês. Toque para mudar o valor dos próximos meses.</p>
+    <div id="recList"></div>
+  </section>
+
+  <section class="card">
+    <div class="chd"><h2>Para onde foi?</h2><button type="button" class="mini" id="yrBtn" aria-label="Ver o resumo do ano" title="Resumo do ano">📅 Ano</button></div>
+    <div id="cats"></div>
+  </section>
+
+  <section class="card">
+    <details id="ruleBox"><summary class="rsum"><span class="rt">Seu dinheiro está equilibrado?</span><span class="rs" id="ruleSum"></span></summary>
+    <p class="hint" style="margin-top:10px">Uma regra famosa é a <b>50-30-20</b>: de tudo que você ganha, até 50% vai para o que é essencial, até 30% para desejos, e pelo menos 20% deve ser guardado.</p>
+    <div class="rule" id="rule"></div>
+    </details>
+  </section>
+
+
+</div>
+
+<div class="view" id="viewCards" hidden>
+  <section class="sum" id="cdSum" hidden></section>
+  <div id="cdList" style="display:grid;gap:12px"></div>
+  <button class="save" id="cdAdd" type="button">＋ Adicionar cartão</button>
+  <p class="hint" style="text-align:center;margin:4px 0">Cada fatura entra nos seus gastos no dia do vencimento.</p>
+</div>
+
+<div class="view" id="viewBills" hidden>
+  <section class="sum" id="blSum"></section>
+  <section class="card" id="blCard"><div id="blList"></div></section>
+  <button class="save" id="blAdd" type="button">＋ Nova conta</button>
+  <button class="more" id="sbBtn" type="button">🔁 Assinaturas e gastos que se repetem</button>
+  <p class="hint" style="text-align:center;margin:4px 0">Ao marcar como paga, a conta entra nos seus gastos do mês.</p>
+</div>
+
+<div class="view" id="viewBox" hidden>
+  <section class="sum" id="bxSum" hidden></section>
+  <button type="button" class="bx-tr" id="bxTr" hidden>⇄ Transferir entre contas, carteira e cofres</button>
+  <section class="card ac-sec" id="acSec">
+    <div class="chd"><h2>Contas e carteira</h2><span class="chd-b"><button type="button" class="mini" id="acCash" hidden>💵 Carteira</button><button type="button" class="mini" id="acAdd">＋ Conta</button></span></div>
+    <div id="acList"></div>
+    <label class="fld ac-main" id="acMainRow" hidden>Conta principal<select id="acMainSel"></select><small>O “Digital” dos lançamentos cai nesta conta.</small></label>
+  </section>
+  <h2 class="sec-h" id="bxH" hidden>Cofres</h2>
+  <div class="bx-acts" id="bxActs" hidden>
+    <button type="button" data-act="dep">＋ Guardar</button><button type="button" data-act="wd">− Retirar</button>
+  </div>
+  <section class="card bx-evo" id="bxEvo" hidden></section>
+  <div id="bxList" style="display:grid;gap:12px"></div>
+  <button class="save" id="bxAdd" type="button">＋ Novo cofre</button>
+</div>
+</main>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <h2 id="shT"></h2>
+    <div id="shPick">
+      <p class="hint" style="margin-top:-6px" id="shP"></p>
+      <div class="shgrid" id="shGrid"></div>
+      <div class="shmsg" id="shMsg"></div>
+      <button class="save" id="shOk">Concluído</button>
+    </div>
+    <div id="shForm" hidden>
+      <div class="cf-top">
+        <div class="cf-icon" id="cfIcon" aria-hidden="true">📦</div>
+        <input id="cfName" maxlength="14" placeholder="Nome da categoria" autocomplete="off" aria-label="Nome da categoria">
+      </div>
+      <div class="cf-pal" id="cfPal" role="group" aria-label="Escolha um ícone"></div>
+      <input class="cf-emo" id="cfEmoji" placeholder="ou digite/cole outro emoji" autocomplete="off" aria-label="Outro emoji">
+      <label class="cf-ess" id="cfEssRow"><input type="checkbox" id="cfEss"><span>Conta como essencial<small>Entra nos 50% da regra 50-30-20 (moradia, comida, contas…)</small></span></label>
+      <label class="cf-ess" id="cfFixRow"><input type="checkbox" id="cfFix"><span>Gasto fixo<small>Fica fora do limite diário (aluguel, mensalidades, contas que não mudam…)</small></span></label>
+      <label class="fld" id="cfBudRow">Orçamento do mês (opcional)<input id="cfBudget" inputmode="decimal" placeholder="Ex.: 300" autocomplete="off"></label>
+      <div class="shmsg" id="cfMsg"></div>
+      <div class="cf-actions"><button type="button" class="cf-sec" id="cfCancel">Voltar</button><button type="button" class="save" id="cfSave">Salvar</button></div>
+      <button type="button" class="cf-del" id="cfDel" hidden>Excluir categoria</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="sheet" id="blSheet" hidden>
+  <div class="sheet-bg" id="blBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="blT">
+    <h2 id="blT">Nova conta</h2>
+    <label class="fld">Nome<input id="blName" maxlength="30" placeholder="Ex.: Conta de luz" autocomplete="off"></label>
+    <div class="fld2">
+      <label class="fld">Valor (R$)<input id="blAmount" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+      <label class="fld">Dia do vencimento<input id="blDay" type="number" inputmode="numeric" min="1" max="31" placeholder="Ex.: 10"></label>
+    </div>
+    <label class="fld">Categoria<select id="blCat"></select></label>
+    <label class="cf-ess"><input type="checkbox" id="blMonthly" checked><span>Repete todo mês<small>Desmarque para uma conta que vale só neste mês.</small></span></label>
+    <div class="shmsg" id="blMsg"></div>
+    <button class="save" id="blSave" type="button">Salvar</button>
+    <button type="button" class="cf-del" id="blDel" hidden>Excluir conta</button>
+  </div>
+</div>
+
+<div class="sheet" id="srSheet" hidden>
+  <div class="sheet-bg" id="srBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="srT">
+    <h2 id="srT">Buscar lançamentos</h2>
+    <input class="sr-in" id="srQ" type="search" placeholder="Nome, nota ou categoria" autocomplete="off" aria-label="Buscar">
+    <div class="sr-f">
+      <select id="srType" aria-label="Tipo"><option value="">Ganhos e gastos</option><option value="in">Só ganhos</option><option value="out">Só gastos</option></select>
+      <select id="srCat" aria-label="Categoria"></select>
+      <select id="srPer" aria-label="Período"><option value="all">Todo o período</option><option value="month">Mês aberto</option><option value="year">Ano aberto</option></select>
+    </div>
+    <div class="sr-sum" id="srSum"></div>
+    <div id="srList"></div>
+  </div>
+</div>
+
+<div class="sheet" id="yrSheet" hidden>
+  <div class="sheet-bg" id="yrBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="yrT">
+    <h2 id="yrT">Resumo</h2>
+    <div class="opt-seg" id="yrSeg"><button type="button" data-v="year">Ano</button><button type="button" data-v="next">Próximos meses</button></div>
+    <div class="yr-nav" id="yrNav"><button type="button" id="yrPrev" aria-label="Ano anterior">‹</button><b id="yrLabel"></b><button type="button" id="yrNext" aria-label="Próximo ano">›</button></div>
+    <div id="yrBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="hpSheet" hidden>
+  <div class="sheet-bg" id="hpBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="hpT">
+    <h2 id="hpT">Dicas e dúvidas</h2>
+    <details><summary>O que é "Ganho" e "Gasto"?</summary><p><b>Ganho</b> é todo dinheiro que entra (salário, bônus, venda). <b>Gasto</b> é todo dinheiro que sai (mercado, aluguel, lazer).</p></details>
+    <details><summary>O que é "Sobrou"?</summary><p>É o que você ganhou menos o que gastou no mês. Se estiver negativo, você gastou mais do que ganhou.</p></details>
+    <details><summary>Essencial ou desejo?</summary><p><b>Essencial</b>: moradia, comida, transporte, saúde, contas e educação. <b>Desejo</b>: lazer e extras que você poderia viver sem.</p></details>
+    <details><summary>Como funciona o limite de gastos?</summary><p>O limite é para os <b>gastos variáveis do dia a dia</b> (lanche, gás, pneu furado…). Aluguel e outras contas fixas não entram: lançamentos mensais (🔁) e categorias marcadas como "Gasto fixo" ficam de fora. Toque no 🎯 e diga quanto quer gastar por mês, por exemplo R$ 600. O app divide por dia (R$ 20) e vai <b>acumulando</b>: se hoje você não gastar, amanhã terá R$ 40 disponíveis. Você também pode dividir o que sobrou pelos dias restantes. Quando estiver acabando, o app avisa, e avisa de novo se passar do limite.</p></details>
+    <details><summary>O que é "Repetir todo mês"?</summary><p>Marque ao lançar algo que se repete, como aluguel, salário ou assinatura. O app lança sozinho no mesmo dia de cada mês. Se um mês for diferente, é só excluir aquele lançamento. Para parar de vez, use o ✕ no card de recorrentes.</p></details>
+    <details><summary>Como funcionam os cartões</summary><p>Cadastre o cartão com o dia do fechamento e do vencimento. As compras (à vista ou parceladas) caem na fatura certa, e a fatura entra nos seus gastos <b>no dia do vencimento</b>, não no dia da compra. Se o cartão já tem fatura aberta, informe o valor ao criar ou em “Valor que já estava na fatura”: ele conta na fatura e no limite, mas não nos gastos do mês.</p></details>
+    <details><summary>Carteira: contas e cofres</summary><p>Ao lançar um ganho (ou gasto), escolha <b>Dinheiro</b> (sua carteira) ou <b>Digital</b> (a conta principal, que você escolhe na aba Carteira): o saldo aparece na hora lá. Para mover dinheiro entre contas, carteira e cofres, use <b>Transferir</b>. Em <b>Contas e carteira</b> você também informa o saldo de cada conta e o corrige quando quiser. Os <b>cofres</b> guardam seu dinheiro por objetivo (reserva, viagem) ou investimento: dá para guardar, retirar, transferir entre cofres, anotar rendimento e definir meta com prazo.</p></details>
+    <details><summary>Para que serve a categoria “Diário”?</summary><p>É para o gasto do dia a dia (lanche, condução, café). Ela entra no limite diário e aparece no gráfico. No 📊, “Só gastos do dia a dia” mostra apenas esses gastos, sem aluguel, faturas e contas fixas.</p></details>
+    <details><summary>Atalho para lançar mais rápido</summary><p>No app <b>Atalhos</b> do iPhone, crie um atalho com a ação “Abrir URL” e o endereço do seu app seguido de <b>?novo=gasto</b> (ou <b>?novo=ganho</b>). Ele abre direto no lançamento, pronto para digitar o valor. Também funcionam <b>?aba=carteira</b>, <b>?aba=cartoes</b> e <b>?aba=contas</b>. Em celulares Android, segure o ícone do app para ver os atalhos “Novo gasto” e “Novo ganho”.</p></details>
+    <details><summary>Dica: anote na hora</summary><p>O segredo do controle é lançar logo depois de gastar. Deixe o app na tela inicial do celular e leva poucos segundos.</p></details>
+    <details><summary>Dica: crie uma reserva</summary><p>Tente guardar o equivalente a 3 a 6 meses dos seus gastos essenciais para imprevistos.</p></details>
+  </div>
+</div>
+
+<div class="sheet" id="stSheet" hidden>
+  <div class="sheet-bg" id="stBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="stT">
+    <h2 id="stT">Ajustes e backup</h2>
+    <div class="opt-label">Tema</div>
+    <div class="opt-seg" id="thMode"><button type="button" data-v="dark">Escuro</button><button type="button" data-v="light">Claro</button><button type="button" data-v="auto">Automático</button></div>
+    <div class="opt-label">Cor de destaque</div>
+    <div class="acc-row" id="thAcc"></div>
+    <label class="cf-ess" style="margin-bottom:14px"><input type="checkbox" id="thHap"><span>Vibração leve<small>Resposta ao salvar e trocar de aba (iPhone com iOS recente)</small></span></label>
+    <div class="hint" id="bkInfo" style="margin:-6px 0 12px"></div>
+    <div class="tools">
+    <p class="tools-note">🔒 Seus lançamentos ficam <b>só neste aparelho</b>. Faça um backup de vez em quando, principalmente antes de limpar o navegador ou trocar de celular.</p>
+    <button id="exp">Exportar planilha (CSV)</button>
+    <button id="bak">Fazer backup</button>
+    <button id="imp">Restaurar backup</button>
+    <input type="file" id="file" accept=".json" hidden>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="dtSheet" hidden>
+  <div class="sheet-bg" id="dtBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Detalhes do cartão"><div id="dtBody"></div></div>
+</div>
+
+<div class="sheet" id="sbSheet" hidden>
+  <div class="sheet-bg" id="sbBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sbT">
+    <h2 id="sbT">Assinaturas e gastos que se repetem</h2>
+    <div id="sbBody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="pgSheet" hidden>
+  <div class="sheet-bg" id="pgBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pgT">
+    <h2 id="pgT">Pagar fatura</h2>
+    <p class="hint" id="pgInfo" style="margin-top:-6px"></p>
+    <label class="fld">De onde saiu o dinheiro?<select id="pgFrom"></select></label>
+    <p class="hint" style="margin-top:-4px">Se escolher uma conta, o saldo dela diminui; se escolher um cofre, o valor é retirado dele.</p>
+    <button class="save" id="pgOk" type="button">Confirmar pagamento</button>
+  </div>
+</div>
+
+<div class="sheet" id="cySheet" hidden>
+  <div class="sheet-bg" id="cyBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cyT">
+    <h2 id="cyT">Valor que já estava na fatura</h2>
+    <p class="hint" style="margin-top:-6px">Para compras feitas antes de usar o app. Elas entram na fatura e no limite, mas <b>não</b> nos gastos do mês.</p>
+    <label class="fld">Fatura<select id="cyKey"></select></label>
+    <label class="fld">Valor (R$)<input id="cyAmount" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <label class="fld">Descrição (opcional)<input id="cyNote" maxlength="40" placeholder="Ex.: Compras até hoje" autocomplete="off"></label>
+    <div class="shmsg" id="cyMsg"></div>
+    <button class="save" id="cySave" type="button">Salvar</button>
+  </div>
+</div>
+
+<div class="sheet" id="cdSheet" hidden>
+  <div class="sheet-bg" id="cdBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cdT">
+    <h2 id="cdT">Novo cartão</h2>
+    <label class="fld">Nome do cartão<input id="cdName" maxlength="20" placeholder="Ex.: Nubank" autocomplete="off"></label>
+    <div class="fld" style="margin-bottom:0">Banco</div>
+    <div class="bk-grid" id="cdBanks" role="group" aria-label="Banco"></div>
+    <div class="fld2">
+      <label class="fld">Dia do fechamento<input id="cdClose" type="number" inputmode="numeric" min="1" max="31" placeholder="Ex.: 25"></label>
+      <label class="fld">Dia do vencimento<input id="cdDue" type="number" inputmode="numeric" min="1" max="31" placeholder="Ex.: 5"></label>
+    </div>
+    <label class="fld">Limite do cartão (opcional)<input id="cdLimit" inputmode="decimal" placeholder="Ex.: 3.000" autocomplete="off"></label>
+    <label class="fld" id="cdCarryRow">Fatura atual em aberto (opcional)<input id="cdCarry" inputmode="decimal" placeholder="Quanto já está na fatura de hoje" autocomplete="off"></label>
+    <div class="shmsg" id="cdMsg"></div>
+    <button class="save" id="cdSave" type="button">Salvar</button>
+    <button type="button" class="cf-del" id="cdDel" hidden>Excluir cartão</button>
+  </div>
+</div>
+
+<div class="sheet" id="pcSheet" hidden>
+  <div class="sheet-bg" id="pcBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pcT">
+    <h2 id="pcT">Nova compra no cartão</h2>
+    <label class="fld" id="pcCardRow">Cartão<select id="pcCard"></select></label>
+    <div class="fld2">
+      <label class="fld">Valor total (R$)<input id="pcAmount" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+      <label class="fld">Parcelas<select id="pcInst"></select></label>
+    </div>
+    <div class="pc-prev" id="pcPrev"></div>
+    <label class="fld">Data da compra<input id="pcDate" type="date"></label>
+    <label class="fld">Nota (opcional)<input id="pcDesc" maxlength="60" placeholder="Ex.: Tênis" autocomplete="off"></label>
+    <div class="shmsg" id="pcMsg"></div>
+    <button class="save" id="pcSave" type="button">Salvar compra</button>
+  </div>
+</div>
+
+<div class="sheet" id="bxSheet" hidden>
+  <div class="sheet-bg" id="bxBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="bxT">
+    <h2 id="bxT">Novo cofre</h2>
+    <div class="cf-top"><div class="cf-icon" id="bxIcon" aria-hidden="true">🐷</div><input id="bxName" maxlength="20" placeholder="Nome (ex.: Reserva)" autocomplete="off" aria-label="Nome do cofre"></div>
+    <div class="cf-pal" id="bxPal" role="group" aria-label="Escolha um ícone"></div>
+    <div class="fld2"><label class="fld">Meta (opcional)<input id="bxGoal" inputmode="decimal" placeholder="Ex.: 5.000" autocomplete="off"></label><label class="fld">Prazo (opcional)<input id="bxBy" type="month"></label></div>
+    <label class="cf-ess"><input type="checkbox" id="bxInv"><span>É um investimento<small>Permite anotar o rendimento (CDB, poupança, tesouro…)</small></span></label>
+    <label class="fld" id="bxRateRow" style="margin-top:10px" hidden>Rendimento estimado, % ao ano (opcional)<input id="bxRate" inputmode="decimal" placeholder="Ex.: 12" autocomplete="off"></label>
+    <div class="shmsg" id="bxMsg"></div>
+    <button class="save" id="bxSave" type="button">Salvar</button>
+    <button type="button" class="cf-del" id="bxDel" hidden>Excluir cofre</button>
+  </div>
+</div>
+
+<div class="sheet" id="acSheet" hidden>
+  <div class="sheet-bg" id="acBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="acT">
+    <h2 id="acT">Nova conta ou carteira</h2>
+    <div class="fld" style="margin-bottom:0">Banco</div>
+    <div class="bk-grid" id="acBanks" role="group" aria-label="Banco"></div>
+    <label class="fld">Nome da conta<input id="acName" maxlength="24" placeholder="Ex.: Nubank, Itaú…" autocomplete="off"></label>
+    <div class="fld2">
+      <label class="fld">Tipo<select id="acType"></select></label>
+      <label class="fld">Saldo atual (R$)<input id="acBal" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    </div>
+    <label class="cf-ess" id="acNegRow"><input type="checkbox" id="acNeg"><span>Saldo negativo<small>Marque se a conta está no vermelho (cheque especial). O valor acima será salvo como negativo.</small></span></label>
+    <div class="hint" id="acInfo" style="margin:-4px 0 10px"></div>
+    <div class="shmsg" id="acMsg"></div>
+    <button class="save" id="acSave" type="button">Salvar</button>
+    <button type="button" class="cf-del" id="acDel" hidden>Excluir conta</button>
+  </div>
+</div>
+
+<div class="sheet" id="trSheet" hidden>
+  <div class="sheet-bg" id="trBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="trT">
+    <h2 id="trT">Transferir</h2>
+    <div class="fld2">
+      <label class="fld">De<select id="trFrom"></select></label>
+      <label class="fld">Para<select id="trTo"></select></label>
+    </div>
+    <label class="fld">Valor (R$)<input id="trAmount" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <div class="hint" id="trInfo" style="margin:-4px 0 12px"></div>
+    <label class="fld">Data<input id="trDate" type="date"></label>
+    <div class="shmsg" id="trMsg"></div>
+    <button class="save" id="trSave" type="button">Transferir</button>
+  </div>
+</div>
+
+<div class="sheet" id="mvSheet" hidden>
+  <div class="sheet-bg" id="mvBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="mvT">
+    <h2 id="mvT">Guardar dinheiro</h2>
+    <label class="fld" id="mvBoxRow">Cofre<select id="mvBoxSel"></select></label>
+    <div class="opt-seg" id="mvSeg"><button type="button" data-v="dep">Guardar</button><button type="button" data-v="wd">Retirar</button><button type="button" data-v="yield" id="mvYieldBtn">Rendimento</button></div>
+    <label class="fld">Valor (R$)<input id="mvAmount" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <div class="hint" id="mvInfo" style="margin:-4px 0 12px"></div>
+    <div class="fld2">
+      <label class="fld">Data<input id="mvDate" type="date"></label>
+      <label class="fld">Nota (opcional)<input id="mvNote" maxlength="40" autocomplete="off"></label>
+    </div>
+    <div class="shmsg" id="mvMsg"></div>
+    <button class="save" id="mvSave" type="button">Salvar</button>
+  </div>
+</div>
+
+<nav id="tabbar" aria-label="Seções do app">
+  <span class="tthumb" id="tthumb" aria-hidden="true"></span>
+  <button type="button" data-v="home" class="on"><span>🏠</span>Início</button>
+  <button type="button" data-v="box"><span><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3.2" fill="#b9793a"/><rect x="3.2" y="3.6" width="14.5" height="5" rx="2" fill="#8f5a26"/><rect x="2" y="7.6" width="20" height="12.4" rx="3.2" fill="#f0ae5e"/><rect x="2" y="7.6" width="20" height="3.2" rx="1.6" fill="#ffd08a" opacity=".55"/><rect x="14.2" y="11.4" width="9" height="5.4" rx="2.7" fill="#7d4a1d"/><circle cx="18.2" cy="14.1" r="1.25" fill="#ffd9a0"/></svg></span>Carteira</button>
+  <button type="button" data-v="cards"><span>💳</span>Cartões</button>
+  <button type="button" data-v="bills"><span>🧾</span>Contas</button>
+</nav>
+
+<div class="sheet" id="chSheet" hidden>
+  <div class="sheet-bg" id="chBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="chT">
+    <h2 id="chT">Gráfico</h2>
+    <div class="opt-label">Mostrar</div>
+    <div class="opt-seg" id="optMode"><button type="button" data-v="day">Dia a dia</button><button type="button" data-v="cum">Acumulado</button></div>
+    <div class="opt-label">Período</div>
+    <div class="opt-seg" id="optPeriod"><button type="button" data-v="week">7 dias</button><button type="button" data-v="month">Mês</button><button type="button" data-v="year">Ano</button></div>
+    <label class="cf-ess" id="optCmpRow"><input type="checkbox" id="optCmp"><span>Comparar com o mês anterior<small id="optCmpSub"></small></span></label>
+    <label class="cf-ess" id="optLimRow"><input type="checkbox" id="optLim"><span>Linha do limite diário<small id="optLimSub"></small></span></label>
+    <label class="cf-ess" id="optVarRow"><input type="checkbox" id="optVar"><span>Só gastos do dia a dia<small>Esconde contas fixas, faturas e lançamentos mensais; compras no cartão contam no dia da compra</small></span></label>
+    <label class="cf-ess" id="optBigRow"><input type="checkbox" id="optBig"><span>Marcar o maior gasto<small>Um pontinho no maior lançamento do período</small></span></label>
+    <button class="save" id="chOk" style="margin-top:8px">Pronto</button>
+  </div>
+</div>
+
+<div class="sheet" id="limSheet" hidden>
+  <div class="sheet-bg" id="limBg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="limT">
+    <h2 id="limT">Limite de gastos do mês</h2>
+    <p class="hint" style="margin-top:-6px">Quanto você quer gastar, no máximo, por mês com <b>gastos variáveis do dia a dia</b> (lanche, gás, um pneu furado…)? O app divide por dia, e <b>o que você não usar hoje fica disponível amanhã</b>.</p>
+    <p class="hint lim-note">Contas fixas ficam de fora: lançamentos mensais (🔁) e categorias marcadas como <b>Gasto fixo</b>.</p>
+    <label class="amount lim-amount"><b>R$</b><input id="limInput" inputmode="decimal" placeholder="600" autocomplete="off" aria-label="Limite mensal em reais"></label>
+    <div class="lim-sum" id="limSum"></div>
+    <div class="shmsg" id="limMsg"></div>
+    <button class="save" id="limSave">Salvar limite</button>
+    <button type="button" class="cf-del" id="limOff" hidden>Desativar limite</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo">Desfazer</button></div>
+
+<script defer src="js/01-base.js?v=22"></script>
+<script defer src="js/02-linha-do-tempo.js?v=22"></script>
+<script defer src="js/03-abas.js?v=22"></script>
+<script defer src="js/04-inicio.js?v=22"></script>
+
+</body>
+</html>
