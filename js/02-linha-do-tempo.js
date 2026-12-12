@@ -1,12 +1,13 @@
-/* ---------- onboarding ---------- */
-/* saudação sempre visível; instruções abertas só no primeiro uso, depois a seta reabre */
+/* ---------- onboarding: aparece só na primeira abertura ---------- */
+const tourSeen=!!localStorage.getItem('financas-tour')||db.tx.length>0;
 function setTour(open){
   $('tour').classList.toggle('open',open);
   $('tourToggle').setAttribute('aria-expanded',open);
 }
-setTour(!localStorage.getItem('financas-tour')&&!db.tx.length);
+if(tourSeen)$('tour').hidden=true;            // já viu (ou já usa o app): não ocupa espaço
+else{setTour(true);localStorage.setItem('financas-tour','1')}   // primeira vez: mostra agora e nunca mais
 $('tourToggle').onclick=()=>setTour(!$('tour').classList.contains('open'));
-$('tourok').onclick=()=>{setTour(false);localStorage.setItem('financas-tour','1')};
+$('tourok').onclick=()=>{setTour(false);setTimeout(()=>{$('tour').hidden=true},400)};
 
 /* ---------- teclado numérico próprio (no lugar do teclado do celular) ---------- */
 const KP_KEYS=['1','2','3','back','4','5','6','7','8','9',',','0','00','ok'];

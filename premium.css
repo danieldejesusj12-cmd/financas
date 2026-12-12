@@ -202,3 +202,5 @@ button,.chip,.item.tap,.ac-item{-webkit-tap-highlight-color:transparent}
 #rfBtn svg{display:block;margin:auto}
 #rfBtn.spin svg{animation:rf-spin .7s linear infinite}
 @keyframes rf-spin{to{transform:rotate(360deg)}}
+
+.tour[hidden]{display:none}
