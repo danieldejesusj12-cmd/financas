@@ -255,3 +255,13 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 // tocar no saldo abre a Carteira (onde ficam as contas)
 document.querySelector('.hero').addEventListener('click',e=>{if(e.target.closest('a,button,input'))return;document.querySelector('#tabbar button[data-v="box"]').click()});
 document.querySelector('.hero').style.cursor='pointer';
+
+/* ---------- botão de atualizar: no app da tela inicial não há botão do navegador ---------- */
+$('rfBtn').onclick=async()=>{
+  const b=$('rfBtn');if(b.classList.contains('spin'))return;b.classList.add('spin');
+  try{
+    if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}   // só o cache do app; seus lançamentos ficam intactos
+  }catch(e){}
+  setTimeout(()=>location.reload(),350);
+};

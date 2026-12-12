@@ -190,3 +190,15 @@ button,.chip,.item.tap,.ac-item{-webkit-tap-highlight-color:transparent}
 /* tecla OK do teclado: a mesma cor do botão principal */
 .kp-k.kp-ok{background:var(--tx);color:var(--bg);font-weight:600}
 .kp-k.kp-ok:active{background:#fff}
+
+/* escolha de banco: 4 principais + "Ver mais" */
+.bk-grid{gap:8px}
+.bk-grid button{background:rgba(255,255,255,.04);border:1px solid transparent;box-shadow:none}
+.bk-grid button.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.4)}
+.bk-grid .bk-more{grid-column:1/-1;justify-content:center;color:var(--mut);font-weight:500;background:none;border:1px dashed var(--bd)}
+.bk-grid .bk-more:hover{color:var(--tx)}
+
+/* botão de atualizar */
+#rfBtn svg{display:block;margin:auto}
+#rfBtn.spin svg{animation:rf-spin .7s linear infinite}
+@keyframes rf-spin{to{transform:rotate(360deg)}}

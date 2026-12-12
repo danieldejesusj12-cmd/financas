@@ -335,10 +335,14 @@ function renderAcct(accs){
 $('acList').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(b)openAcct(b.dataset.ac)});
 let acEditing=null,acArm=false,acBank='outro';
 const acById=id=>db.acct.find(a=>a.id===id);
+const AC_TOP=['nubank','itau','bradesco','caixa'];   // os 4 bancos mais usados; o resto fica em "Ver mais"
+let acMore=false;
 function drawAcBanks(){
-  $('acBanks').innerHTML=AC_BANKS.map(b=>`<button type="button" data-b="${b.id}" class="${b.id===acBank?'on':''}"><i style="background:${b.a?`linear-gradient(135deg,${b.a},${b.b})`:'transparent'}"></i><span>${b.n}</span></button>`).join('');
+  const list=acMore?AC_BANKS:AC_BANKS.filter(b=>AC_TOP.includes(b.id));
+  $('acBanks').innerHTML=list.map(b=>`<button type="button" data-b="${b.id}" class="${b.id===acBank?'on':''}"><i style="background:${b.a?`linear-gradient(135deg,${b.a},${b.b})`:'transparent'}"></i><span>${b.n}</span></button>`).join('')+`<button type="button" class="bk-more" data-more="1">${acMore?'Ver menos':'Ver mais bancos'}</button>`;
 }
 $('acBanks').onclick=e=>{
+  if(e.target.closest('button[data-more]')){acMore=!acMore;drawAcBanks();return}
   const b=e.target.closest('button[data-b]');if(!b)return;
   const old=AC_BANKS.find(x=>x.id===acBank),nw=AC_BANKS.find(x=>x.id===b.dataset.b),nm=$('acName').value.trim();
   if(nw.a&&(!nm||(old&&nm===old.n)))$('acName').value=nw.n;
@@ -347,7 +351,7 @@ $('acBanks').onclick=e=>{
 };
 function openAcct(id){
   acEditing=id||null;acArm=false;const a=id?acById(id):null;
-  acBank=a?a.bank:'outro';drawAcBanks();
+  acBank=a?a.bank:'outro';acMore=!!a&&!AC_TOP.includes(acBank);drawAcBanks();
   $('acT').textContent=a?'Editar conta':'Nova conta ou carteira';
   $('acType').innerHTML=AC_TYPES.map(t=>`<option>${t}</option>`).join('');
   $('acName').value=a?a.name:'';$('acType').value=a?a.type:AC_TYPES[0];
@@ -358,7 +362,7 @@ function openAcct(id){
 }
 $('acAdd').onclick=()=>openAcct(null);
 $('acMainSel').onchange=()=>{db.prefs.mainAcct=$('acMainSel').value;save();render();toast('Conta principal: '+acById(db.prefs.mainAcct).name+' ✓',false)};
-$('acCash').onclick=()=>{openAcct(null);acBank='carteira';drawAcBanks();$('acName').value='Carteira';$('acType').value='Dinheiro em espécie'};
+$('acCash').onclick=()=>{openAcct(null);acBank='carteira';acMore=true;drawAcBanks();$('acName').value='Carteira';$('acType').value='Dinheiro em espécie'};
 $('acSave').onclick=()=>{
   let v=parseAmount($('acBal').value)||0;if($('acNeg').checked)v=-Math.abs(v);   // "Saldo negativo" marcado: salva o valor como negativo
   const name=$('acName').value.trim().replace(/\s+/g,' ');

@@ -1,6 +1,6 @@
-const CACHE = 'tapago-v30';
+const CACHE = 'tapago-v32';
 const FILES = [
-  './', './index.html', './styles.css?v=23', './premium.css?v=30', './js/01-base.js?v=30', './js/02-linha-do-tempo.js?v=30', './js/03-abas.js?v=30', './js/04-inicio.js?v=30', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=23', './premium.css?v=32', './js/01-base.js?v=32', './js/02-linha-do-tempo.js?v=32', './js/03-abas.js?v=32', './js/04-inicio.js?v=32', './manifest.webmanifest',
   './icon-32.png', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'
 ];
 
