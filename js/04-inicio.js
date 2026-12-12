@@ -138,7 +138,7 @@ function renderForecast(hoje){
   const varMedia=varSpent(db.tx.filter(x=>x.date.startsWith(k)&&!x.card))/dia;   // ritmo dos gastos do dia a dia (compras no cartão caem na fatura seguinte)
   const f=tin-tout-varMedia*resta;
   $('fc').hidden=false;
-  $('fc').innerHTML=`📈 Previsão para o fim do mês: <b class="${f>=0?'in':'out'}">${brl0(f)}</b><small> · no ritmo atual${aVencer>0?`, já contando ${brl0(aVencer)} a vencer`:''}</small>`;
+  $('fc').innerHTML=`📈 Sobra prevista para o fim do mês: <b class="${f>=0?'in':'out'}">${brl0(f)}</b><small> · no ritmo atual${aVencer>0?`, já contando ${brl0(aVencer)} a vencer`:''}</small>`;
 }
 ['remind','xsum'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goView(b.dataset.go)}));
 
@@ -251,3 +251,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
     };raf=requestAnimationFrame(step);
   }).observe(el,{childList:true,characterData:true,subtree:true});
 })();
+
+// tocar no saldo abre a Carteira (onde ficam as contas)
+document.querySelector('.hero').addEventListener('click',e=>{if(e.target.closest('a,button,input'))return;document.querySelector('#tabbar button[data-v="box"]').click()});
+document.querySelector('.hero').style.cursor='pointer';

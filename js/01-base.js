@@ -330,12 +330,12 @@ function render(){
   const tin=sum(evM,'in'),tout=sum(evM,'out'),bal=tin-tout;
   $('tin').textContent=brl(tin);$('tout').textContent=brl(tout);
   // sem nenhum ganho lançado o saldo é só "quanto já saiu": não pinta de vermelho nem alarma
-  $('tbal').textContent=brl(bal);$('tbal').className='big '+(tin===0?'':(bal>=0?'in':'out'));
+  // o número grande é o saldo total das contas (o mês ainda pode mudar); o resultado do mês fica na linha de baixo
+  const nAc=db.acct.length,totAc=db.acct.reduce((s,a)=>s+acBal(a),0);
+  $('tbal').textContent=brl(nAc?totAc:0);$('tbal').className='big '+(nAc&&totAc<0?'out':'');
   drawPulse();
-  $('heromsg').textContent=!evM.length?'Ainda não há lançamentos neste mês.':
-    tin===0?'Lance um ganho (salário, extra…) para ver quanto sobra.':
-    bal<0?'⚠️ Você gastou mais do que ganhou neste mês.':
-    bal/tin>=0.2?'🎉 Ótimo! Você está guardando mais de 20% do que ganha.':'👍 Está no azul, mas tente guardar ao menos 20% do que ganha.';
+  $('heromsg').textContent=!nAc?'Cadastre suas contas na aba Carteira para ver seu saldo total aqui.':
+    `Soma de ${nAc} ${nAc>1?'contas':'conta'}`+(tin||tout?` · neste mês, até agora: ${bal<0?'faltam ':'sobram '}${brl0(Math.abs(bal))}`:'');
 
   const shownList=listAll?list:list.slice(0,5);
   $('list').innerHTML=list.length?shownList.map(x=>`<div class="sw"><div class="swbg"><span>✎ Editar</span><span>🗑 Excluir</span></div><div class="item tap${editing&&editing.kind==='tx'&&editing.id==x.id?' editing':''}${x.id===flashId?' new':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="Editar ${esc(x.desc)||x.cat}"><div class="ic">${icon(x.type,x.cat)}</div>
