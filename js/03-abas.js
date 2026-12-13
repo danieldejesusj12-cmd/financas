@@ -385,11 +385,12 @@ $('acDel').onclick=()=>{
 const rateMes=b=>b.invest&&b.rate>0?Math.pow(1+b.rate/100,1/12)-1:0;   // taxa mensal equivalente à taxa anual
 function renderBox(){
   const bals=db.box.map(b=>({b,bal:boxBal(b)}));
-  const totBox=bals.reduce((a,x)=>a+x.bal,0),inv=bals.filter(x=>x.b.invest).reduce((a,x)=>a+x.bal,0),yl=db.box.reduce((a,b)=>a+boxYield(b),0);
-  const accs=db.acct.map(a=>({a,bal:acBal(a)})),totAc=accs.reduce((s,x)=>s+x.bal,0),totCash=accs.filter(x=>isCashAcc(x.a)).reduce((s,x)=>s+x.bal,0),tot=totBox+totAc;
+  const balsT=bals.filter(x=>x.b.inTot===true);   // só entra no total o que está marcado "Contar no saldo total"
+  const totBox=balsT.reduce((a,x)=>a+x.bal,0),inv=balsT.filter(x=>x.b.invest).reduce((a,x)=>a+x.bal,0),yl=db.box.reduce((a,b)=>a+boxYield(b),0);
+  const accs=db.acct.map(a=>({a,bal:acBal(a)})),accsT=accs.filter(x=>x.a.inTot!==false),totAc=accsT.reduce((s,x)=>s+x.bal,0),totCash=accsT.filter(x=>isCashAcc(x.a)).reduce((s,x)=>s+x.bal,0),tot=totBox+totAc;
   const estMes=bals.reduce((a,x)=>a+Math.max(0,x.bal)*rateMes(x.b),0);
   $('bxSum').hidden=!(db.box.length||db.acct.length);$('bxActs').hidden=!db.box.length;$('bxTr').hidden=(db.acct.length+db.box.length)<2;$('bxH').hidden=!db.box.length;renderAcct(accs);
-  const pos=[...accs.filter(x=>x.bal>0).map(x=>({bal:x.bal,color:(acBank_(x.a.bank)||{a:'#98989d'}).a,label:(x.a.bank==='carteira'?'💵 ':'🏦 ')+esc(x.a.name)})),...bals.filter(x=>x.bal>0).map(x=>({bal:x.bal,color:BOX_COLORS[bals.indexOf(x)%BOX_COLORS.length],label:x.b.emoji+' '+esc(x.b.name)}))];
+  const pos=[...accsT.filter(x=>x.bal>0).map(x=>({bal:x.bal,color:(acBank_(x.a.bank)||{a:'#98989d'}).a,label:(x.a.bank==='carteira'?'💵 ':'🏦 ')+esc(x.a.name)})),...balsT.filter(x=>x.bal>0).map(x=>({bal:x.bal,color:BOX_COLORS[bals.indexOf(x)%BOX_COLORS.length],label:x.b.emoji+' '+esc(x.b.name)}))];
   $('bxSum').innerHTML=`<small>Total na carteira</small><div class="big2">${brl(tot)}</div>
     ${pos.length>1?`<div class="bx-dist" role="img" aria-label="Como o total se divide entre os cofres">${pos.map(x=>`<i style="flex:${x.bal};background:${x.color}"></i>`).join('')}</div>
       <div class="bx-leg">${pos.map(x=>`<span><em style="background:${x.color}"></em>${x.label} ${Math.round(x.bal/tot*100)}%</span>`).join('')}</div>`:''}
@@ -402,7 +403,7 @@ function renderBox(){
     const n0=new Date(),pts=[];
     for(let k=5;k>=0;k--){
       const d=new Date(n0.getFullYear(),n0.getMonth()-k,1),fim=k===0?iso(n0):iso(new Date(d.getFullYear(),d.getMonth()+1,0));
-      pts.push({m:MES3[d.getMonth()],v:db.box.reduce((a,b)=>a+b.movs.filter(x=>x.date<=fim).reduce((s2,x)=>s2+(x.type==='wd'?-x.amount:x.amount),0),0)+db.acct.reduce((s3,a)=>s3+(k===0?acBal(a):acBalAt(a,fim)),0)});
+      pts.push({m:MES3[d.getMonth()],v:db.box.filter(b=>b.inTot===true).reduce((a,b)=>a+b.movs.filter(x=>x.date<=fim).reduce((s2,x)=>s2+(x.type==='wd'?-x.amount:x.amount),0),0)+db.acct.filter(a=>a.inTot!==false).reduce((s3,a)=>s3+(k===0?acBal(a):acBalAt(a,fim)),0)});
     }
     const mx=Math.max(1,...pts.map(p=>p.v)),mn=Math.min(0,...pts.map(p=>p.v)),W=320,H=70;
     const xy=pts.map((p,i)=>[i/(pts.length-1)*W,H-6-(p.v-mn)/((mx-mn)||1)*(H-14)]);
